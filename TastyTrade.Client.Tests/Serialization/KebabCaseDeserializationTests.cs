@@ -96,12 +96,12 @@ namespace TastyTrade.Client.Tests.Serialization
             {
                 Assert.That(order.Price, Is.EqualTo(1.50m), "price (string -> decimal)");
                 Assert.That(order.Value, Is.EqualTo(150.0m), "value (string -> decimal)");
-                Assert.That(order.Size, Is.EqualTo("100"), "size (number -> string)");
+                Assert.That(order.Size, Is.EqualTo(100m), "size (number -> decimal)");
                 Assert.That(order.UnderlyingSymbol, Is.EqualTo("SPY"), "underlying-symbol");
                 Assert.That(order.UnderlyingInstrumentType, Is.EqualTo("Equity"), "underlying-instrument-type");
                 Assert.That(order.Legs, Has.Count.EqualTo(1));
-                Assert.That(order.Legs[0].Quantity, Is.EqualTo("100"), "leg quantity (number -> string)");
-                Assert.That(order.Legs[0].RemainingQuantity, Is.EqualTo("100"), "leg remaining-quantity");
+                Assert.That(order.Legs[0].Quantity, Is.EqualTo(100m), "leg quantity (number -> decimal)");
+                Assert.That(order.Legs[0].RemainingQuantity, Is.EqualTo(100m), "leg remaining-quantity");
             });
         }
 

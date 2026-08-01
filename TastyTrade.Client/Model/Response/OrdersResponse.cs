@@ -196,11 +196,17 @@ namespace TastyTrade.Client.Model.Response
         public string ReplacingOrderId { get; set; }
 
         /// <summary>
-        /// Gets or sets the size. Tolerant of the wire sending this quoted ("1") or bare (1).
+        /// Gets or sets the size. The wire sends this as a bare number; read as decimal to tolerate
+        /// fractional (e.g. crypto) sizes. Global AllowReadingFromString also accepts a quoted value.
         /// </summary>
         [JsonPropertyName("size")]
-        [JsonConverter(typeof(StringOrNumberJsonConverter))]
-        public string Size { get; set; }
+        public decimal? Size { get; set; }
+
+        /// <summary>
+        /// Gets or sets the leg count (wire sends a number).
+        /// </summary>
+        [JsonPropertyName("leg-count")]
+        public int? LegCount { get; set; }
 
         /// <summary>
         /// Gets or sets the source.
@@ -245,10 +251,12 @@ namespace TastyTrade.Client.Model.Response
         public string UnderlyingSymbol { get; set; }
 
         /// <summary>
-        /// Gets or sets the updated at.
+        /// Gets or sets the updated at. The wire delivers this as an epoch-millisecond <b>number</b>
+        /// (unlike the ISO-8601 string timestamps such as received-at/terminal-at), so it is typed as a
+        /// numeric value — a string property here throws on real order payloads.
         /// </summary>
         [JsonPropertyName("updated-at")]
-        public string UpdatedAt { get; set; }
+        public long? UpdatedAt { get; set; }
 
         /// <summary>
         /// Gets or sets the user id.
@@ -308,15 +316,13 @@ namespace TastyTrade.Client.Model.Response
         /// Gets or sets the quantity.
         /// </summary>
         [JsonPropertyName("quantity")]
-        [JsonConverter(typeof(StringOrNumberJsonConverter))]
-        public string Quantity { get; set; }
+        public decimal? Quantity { get; set; }
 
         /// <summary>
         /// Gets or sets the remaining quantity.
         /// </summary>
         [JsonPropertyName("remaining-quantity")]
-        [JsonConverter(typeof(StringOrNumberJsonConverter))]
-        public string RemainingQuantity { get; set; }
+        public decimal? RemainingQuantity { get; set; }
 
         /// <summary>
         /// Gets or sets the symbol.
@@ -376,8 +382,7 @@ namespace TastyTrade.Client.Model.Response
         /// Gets or sets the quantity.
         /// </summary>
         [JsonPropertyName("quantity")]
-        [JsonConverter(typeof(StringOrNumberJsonConverter))]
-        public string Quantity { get; set; }
+        public decimal? Quantity { get; set; }
     }
 
     /// <summary>
@@ -503,8 +508,7 @@ namespace TastyTrade.Client.Model.Response
         /// Gets or sets the quantity.
         /// </summary>
         [JsonPropertyName("quantity")]
-        [JsonConverter(typeof(StringOrNumberJsonConverter))]
-        public string Quantity { get; set; }
+        public decimal? Quantity { get; set; }
 
         /// <summary>
         /// Gets or sets the quantity direction.

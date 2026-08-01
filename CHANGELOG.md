@@ -5,6 +5,37 @@ All notable changes to **TastyTrade.Api.Client** are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.9] - 2026-08-01
+
+### Fixed
+
+- **Typed order reads no longer throw on `updated-at`.** `GetOrder` / `GetLiveOrders` /
+  `CancelOrder` (and any `GetOrders` call that returns items) threw
+  `JsonException: The JSON value could not be converted to System.String. Path: $.data.updated-at`
+  because `OrderItem.UpdatedAt` was typed `string` while the wire sends `updated-at` as an
+  **epoch-millisecond number**. It is now `long?`. Note the order payload uses **three** distinct
+  encodings and each is now typed accordingly: `updated-at` is a number; `received-at` /
+  `cancelled-at` / `terminal-at` / `live-at` / `in-flight-at` are ISO-8601 strings; `price` / `value`
+  are quoted decimal strings.
+- **Order count/size fields are now numeric.** `OrderItem.Size`, `OrderLeg.Quantity` /
+  `RemainingQuantity`, `OrderFill.Quantity`, and `PriceComponent.Quantity` changed from `string` to
+  `decimal?` (fractional-safe for crypto), and a `leg-count` field (`OrderItem.LegCount`, `int?`) was
+  added. With the global `AllowReadingFromString` policy these still accept a quoted wire value
+  (**breaking**: these properties changed type from `string`).
+
+### Changed
+
+- Assembly identity now carries the real version: `Version` / `FileVersion` /
+  `InformationalVersion` are set to `1.0.9`, so runtime reflection reports `1.0.9` instead of the
+  default `1.0.0.0` seen in 1.0.8.
+
+### Notes
+
+- A separately reported "`GetOrders` with a `start-date`/`end-date` returns `data: null`" symptom
+  traces to the same `updated-at` deserialization throw surfacing once the endpoint returns order
+  items — the response shape (`{ data: { items: [...] }, pagination }`) and the `start-date`/`end-date`
+  query parameters are correct. It should read normally now; re-verify against the live API.
+
 ## [1.0.8] - 2026-08-01
 
 ### Fixed

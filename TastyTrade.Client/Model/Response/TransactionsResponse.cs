@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using TastyTrade.Client.Model.Helper;
 
 namespace TastyTrade.Client.Model.Response;
 
@@ -74,10 +75,12 @@ public class TransactionsResponseDataItem
     public string ProprietaryIndexOptionFeesEffect { get; set; }
 
     /// <summary>
-    /// Gets or sets the lots.
+    /// Gets or sets the lots. The wire sends this as either an array or a single object; the converter
+    /// normalises both (and null) into a list so the read never throws.
     /// </summary>
     [JsonPropertyName("lots")]
-    public TransactionsResponseDataItemLot Lots { get; set; }
+    [JsonConverter(typeof(SingleOrArrayListJsonConverter<TransactionsResponseDataItemLot>))]
+    public List<TransactionsResponseDataItemLot> Lots { get; set; }
 
     /// <summary>
     /// Gets or sets the regulatory fees.

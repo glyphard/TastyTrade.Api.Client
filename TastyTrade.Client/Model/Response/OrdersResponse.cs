@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using TastyTrade.Client.Model.Helper;
 
 namespace TastyTrade.Client.Model.Response
 {
@@ -195,9 +196,10 @@ namespace TastyTrade.Client.Model.Response
         public string ReplacingOrderId { get; set; }
 
         /// <summary>
-        /// Gets or sets the size.
+        /// Gets or sets the size. Tolerant of the wire sending this quoted ("1") or bare (1).
         /// </summary>
         [JsonPropertyName("size")]
+        [JsonConverter(typeof(StringOrNumberJsonConverter))]
         public string Size { get; set; }
 
         /// <summary>
@@ -306,12 +308,14 @@ namespace TastyTrade.Client.Model.Response
         /// Gets or sets the quantity.
         /// </summary>
         [JsonPropertyName("quantity")]
+        [JsonConverter(typeof(StringOrNumberJsonConverter))]
         public string Quantity { get; set; }
 
         /// <summary>
         /// Gets or sets the remaining quantity.
         /// </summary>
         [JsonPropertyName("remaining-quantity")]
+        [JsonConverter(typeof(StringOrNumberJsonConverter))]
         public string RemainingQuantity { get; set; }
 
         /// <summary>
@@ -372,6 +376,7 @@ namespace TastyTrade.Client.Model.Response
         /// Gets or sets the quantity.
         /// </summary>
         [JsonPropertyName("quantity")]
+        [JsonConverter(typeof(StringOrNumberJsonConverter))]
         public string Quantity { get; set; }
     }
 
@@ -498,6 +503,7 @@ namespace TastyTrade.Client.Model.Response
         /// Gets or sets the quantity.
         /// </summary>
         [JsonPropertyName("quantity")]
+        [JsonConverter(typeof(StringOrNumberJsonConverter))]
         public string Quantity { get; set; }
 
         /// <summary>

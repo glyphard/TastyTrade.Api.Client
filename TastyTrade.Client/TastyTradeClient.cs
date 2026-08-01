@@ -9,6 +9,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Collections.Generic;
 using TastyTrade.Client.Model;
+using TastyTrade.Client.Model.Helper;
 using TastyTrade.Client.Model.Request;
 using TastyTrade.Client.Model.Response;
 
@@ -82,7 +83,7 @@ public class TastyTradeClient
         content.Headers.ContentType = new MediaTypeHeaderValue(Constants.ContentType);
         var response = await client.PostAsync($"{_baseUrl}/sessions", content, cancellationToken);
         var responseJson = await response.Content.ReadAsStringAsync(cancellationToken);
-        _authenticationResponse = JsonSerializer.Deserialize<AuthenticationResponse>(responseJson);
+        _authenticationResponse = JsonSerializer.Deserialize<AuthenticationResponse>(responseJson, TastyJson.Default);
     }
 
     /// <summary>
@@ -174,7 +175,7 @@ public class TastyTradeClient
     public async Task<CustomerResponse> GetCustomer(CancellationToken cancellationToken = default)
     {
         var response = await Get($"{_baseUrl}/customers/me", cancellationToken);
-        return JsonSerializer.Deserialize<CustomerResponse>(response);
+        return JsonSerializer.Deserialize<CustomerResponse>(response, TastyJson.Default);
     }
     /// <summary>
     /// Gets api quote tokens.
@@ -182,7 +183,7 @@ public class TastyTradeClient
     public async Task<ApiQuoteTokenResponse> GetApiQuoteTokens(CancellationToken cancellationToken = default)
     {
         var response = await Get($"{_baseUrl}/api-quote-tokens", cancellationToken);
-        return JsonSerializer.Deserialize<ApiQuoteTokenResponse>(response);
+        return JsonSerializer.Deserialize<ApiQuoteTokenResponse>(response, TastyJson.Default);
     }
     /// <summary>
     /// Gets accounts.
@@ -190,7 +191,7 @@ public class TastyTradeClient
     public async Task<AccountsResponse> GetAccounts(CancellationToken cancellationToken = default)
     {
         var response = await Get($"{_baseUrl}/customers/me/accounts", cancellationToken);
-        return JsonSerializer.Deserialize<AccountsResponse>(response);
+        return JsonSerializer.Deserialize<AccountsResponse>(response, TastyJson.Default);
     }
     /// <summary>
     /// Gets account.
@@ -198,7 +199,7 @@ public class TastyTradeClient
     public async Task<AccountResponse> GetAccount(string accountNumber, CancellationToken cancellationToken = default)
     {
         var response = await Get($"{_baseUrl}/customers/me/accounts/{accountNumber}", cancellationToken);
-        return JsonSerializer.Deserialize<AccountResponse>(response);
+        return JsonSerializer.Deserialize<AccountResponse>(response, TastyJson.Default);
     }
     /// <summary>
     /// Gets account status.
@@ -206,7 +207,7 @@ public class TastyTradeClient
     public async Task<TradingStatusResponse> GetAccountStatus(string accountNumber, CancellationToken cancellationToken = default)
     {
         var response = await Get($"{_baseUrl}/accounts/{accountNumber}/trading-status", cancellationToken);
-        return JsonSerializer.Deserialize<TradingStatusResponse>(response);
+        return JsonSerializer.Deserialize<TradingStatusResponse>(response, TastyJson.Default);
     }
     /// <summary>
     /// Gets account balance.
@@ -214,7 +215,7 @@ public class TastyTradeClient
     public async Task<AccountBalanceResponse> GetAccountBalance(string accountNumber, CancellationToken cancellationToken = default)
     {
         var response = await Get($"{_baseUrl}/accounts/{accountNumber}/balances", cancellationToken);
-        return JsonSerializer.Deserialize<AccountBalanceResponse>(response);
+        return JsonSerializer.Deserialize<AccountBalanceResponse>(response, TastyJson.Default);
     }
     /// <summary>
     /// Gets account balance.
@@ -222,7 +223,7 @@ public class TastyTradeClient
     public async Task<AccountBalanceResponse> GetAccountBalance(string accountNumber, string currency, CancellationToken cancellationToken = default)
     {
         var response = await Get($"{_baseUrl}/accounts/{accountNumber}/balances/{currency}", cancellationToken);
-        return JsonSerializer.Deserialize<AccountBalanceResponse>(response);
+        return JsonSerializer.Deserialize<AccountBalanceResponse>(response, TastyJson.Default);
     }
     /// <summary>
     /// Gets account balance snapshot.
@@ -230,7 +231,7 @@ public class TastyTradeClient
     public async Task<AccountBalanceResponse> GetAccountBalanceSnapshot(string accountNumber, CancellationToken cancellationToken = default)
     {
         var response = await Get($"{_baseUrl}/accounts/{accountNumber}/balance-snapshots", cancellationToken);
-        return JsonSerializer.Deserialize<AccountBalanceResponse>(response);
+        return JsonSerializer.Deserialize<AccountBalanceResponse>(response, TastyJson.Default);
     }
     /// <summary>
     /// Gets all futures.
@@ -238,7 +239,7 @@ public class TastyTradeClient
     public async Task<FutureContractsResponse> GetAllFutures(CancellationToken cancellationToken = default)
     {
         var response = await Get($"{_baseUrl}/instruments/futures", cancellationToken);
-        return JsonSerializer.Deserialize<FutureContractsResponse>(response);
+        return JsonSerializer.Deserialize<FutureContractsResponse>(response, TastyJson.Default);
     }
     /// <summary>
     /// Gets all future option products.
@@ -246,7 +247,7 @@ public class TastyTradeClient
     public async Task<FutureOptionProductsResponse> GetAllFutureOptionProducts(CancellationToken cancellationToken = default)
     {
         var response = await Get($"{_baseUrl}/instruments/future-option-products", cancellationToken);
-        return JsonSerializer.Deserialize<FutureOptionProductsResponse>(response);
+        return JsonSerializer.Deserialize<FutureOptionProductsResponse>(response, TastyJson.Default);
     }
     /// <summary>
     /// Gets future option product.
@@ -254,7 +255,7 @@ public class TastyTradeClient
     public async Task<FutureOptionProductResponse> GetFutureOptionProduct(string exchange, string symbol, CancellationToken cancellationToken = default)
     {
         var response = await Get($"{_baseUrl}/instruments/future-option-products/{exchange}/{symbol}", cancellationToken);
-        return JsonSerializer.Deserialize<FutureOptionProductResponse>(response);
+        return JsonSerializer.Deserialize<FutureOptionProductResponse>(response, TastyJson.Default);
     }
     /// <summary>
     /// Gets futures contract.
@@ -262,7 +263,7 @@ public class TastyTradeClient
     public async Task<FutureContractResponse> GetFuturesContract(string symbol, CancellationToken cancellationToken = default)
     {
         var response = await Get($"{_baseUrl}/instruments/futures/{symbol}", cancellationToken);
-        return JsonSerializer.Deserialize<FutureContractResponse>(response);
+        return JsonSerializer.Deserialize<FutureContractResponse>(response, TastyJson.Default);
     }
     /// <summary>
     /// Executes the search operation.
@@ -271,7 +272,7 @@ public class TastyTradeClient
     {
         //this method seemed to be unavalaible at the time I added it.
         var response = await Get($"{_baseUrl}/symbols/search/{symbol}", cancellationToken);
-        return JsonSerializer.Deserialize<SearchResponse>(response);
+        return JsonSerializer.Deserialize<SearchResponse>(response, TastyJson.Default);
     }
     /// <summary>
     /// Gets option chains.
@@ -279,7 +280,7 @@ public class TastyTradeClient
     public async Task<OptionChainResponse> GetOptionChains(string symbol, CancellationToken cancellationToken = default)
     {
         var response = await Get($"{_baseUrl}/option-chains/{symbol}", cancellationToken);
-        var chain = JsonSerializer.Deserialize<OptionChainResponse>(response);
+        var chain = JsonSerializer.Deserialize<OptionChainResponse>(response, TastyJson.Default);
         chain.Data.Items = [.. chain.Data.Items.Where(x => x.Active).OrderBy(x => x.StrikePrice)];
         return chain;
     }
@@ -289,7 +290,7 @@ public class TastyTradeClient
     public async Task<OptionChainResponse> GetFutureOptionChains(string symbol, CancellationToken cancellationToken = default)
     {
         var response = await Get($"{_baseUrl}/futures-option-chains/{symbol}", cancellationToken);
-        var chain = JsonSerializer.Deserialize<OptionChainResponse>(response);
+        var chain = JsonSerializer.Deserialize<OptionChainResponse>(response, TastyJson.Default);
         chain.Data.Items = [.. chain.Data.Items.Where(x => x.Active).OrderBy(x => x.StrikePrice)];
         return chain;
     }
@@ -336,7 +337,7 @@ public class TastyTradeClient
             if (root.TryGetProperty("data", out var dataElement) && dataElement.TryGetProperty("items", out var itemsElement) && itemsElement.ValueKind == JsonValueKind.Array)
             {
                 // Deserialize page items into the typed list and append
-                var pageItems = JsonSerializer.Deserialize<List<TransactionsResponseDataItem>>(itemsElement.GetRawText());
+                var pageItems = JsonSerializer.Deserialize<List<TransactionsResponseDataItem>>(itemsElement.GetRawText(), TastyJson.Default);
                 if (pageItems != null && pageItems.Count > 0)
                 {
                     aggregatedItems.AddRange(pageItems);
@@ -387,7 +388,7 @@ public class TastyTradeClient
     public async Task<EquityResponse> GetEquity(string symbol, CancellationToken cancellationToken = default)
     {
         var response = await Get($"{_baseUrl}/instruments/equities/{symbol}", cancellationToken);
-        return JsonSerializer.Deserialize<EquityResponse>(response);
+        return JsonSerializer.Deserialize<EquityResponse>(response, TastyJson.Default);
     }
 
     // New: retrieve positions for an account
@@ -397,7 +398,7 @@ public class TastyTradeClient
     public async Task<PositionsResponse> GetPositions(string accountNumber, CancellationToken cancellationToken = default)
     {
         var response = await Get($"{_baseUrl}/accounts/{accountNumber}/positions", cancellationToken);
-        return JsonSerializer.Deserialize<PositionsResponse>(response);
+        return JsonSerializer.Deserialize<PositionsResponse>(response, TastyJson.Default);
     }
 
     // Public Watchlists API
@@ -411,7 +412,7 @@ public class TastyTradeClient
             url += "?counts-only=true";
 
         var response = await Get(url, cancellationToken);
-        return JsonSerializer.Deserialize<WatchListsResponse>(response);
+        return JsonSerializer.Deserialize<WatchListsResponse>(response, TastyJson.Default);
     }
 
     /// <summary>
@@ -420,7 +421,7 @@ public class TastyTradeClient
     public async Task<WatchListResponse> GetPublicWatchList(string watchlist_name, CancellationToken cancellationToken = default)
     {
         var response = await Get($"{_baseUrl}/public-watchlists/{watchlist_name}", cancellationToken);
-        return JsonSerializer.Deserialize<WatchListResponse>(response);
+        return JsonSerializer.Deserialize<WatchListResponse>(response, TastyJson.Default);
     }
 
     // User Watchlists API
@@ -430,7 +431,7 @@ public class TastyTradeClient
     public async Task<WatchListsResponse> GetAllUserWatchLists(CancellationToken cancellationToken = default)
     {
         var response = await Get($"{_baseUrl}/watchlists", cancellationToken);
-        return JsonSerializer.Deserialize<WatchListsResponse>(response);
+        return JsonSerializer.Deserialize<WatchListsResponse>(response, TastyJson.Default);
     }
 
     /// <summary>
@@ -443,7 +444,7 @@ public class TastyTradeClient
         {
             return default(WatchListResponse);
         }
-        return JsonSerializer.Deserialize<WatchListResponse>(response);
+        return JsonSerializer.Deserialize<WatchListResponse>(response, TastyJson.Default);
     }
 
     /// <summary>
@@ -468,7 +469,7 @@ public class TastyTradeClient
     public async Task<WatchListResponse> DeleteUserWatchList(string watchlist_name, CancellationToken cancellationToken = default)
     {
         var response = await Delete($"{_baseUrl}/watchlists/{watchlist_name}", cancellationToken);
-        return JsonSerializer.Deserialize<WatchListResponse>(response);
+        return JsonSerializer.Deserialize<WatchListResponse>(response, TastyJson.Default);
     }
 
     // Pairs Watchlists API
@@ -478,7 +479,7 @@ public class TastyTradeClient
     public async Task<PairsWatchListsResponse> GetAllPairsWatchLists(CancellationToken cancellationToken = default)
     {
         var response = await Get($"{_baseUrl}/pairs-watchlists", cancellationToken);
-        return JsonSerializer.Deserialize<PairsWatchListsResponse>(response);
+        return JsonSerializer.Deserialize<PairsWatchListsResponse>(response, TastyJson.Default);
     }
 
     /// <summary>
@@ -487,7 +488,7 @@ public class TastyTradeClient
     public async Task<PairsWatchListResponse> GetPairsWatchList(string pairs_watchlist_name, CancellationToken cancellationToken = default)
     {
         var response = await Get($"{_baseUrl}/pairs-watchlists/{pairs_watchlist_name}", cancellationToken);
-        return JsonSerializer.Deserialize<PairsWatchListResponse>(response);
+        return JsonSerializer.Deserialize<PairsWatchListResponse>(response, TastyJson.Default);
     }
 
     /// <summary>
@@ -501,10 +502,8 @@ public class TastyTradeClient
             return default(MarketMetricsInfoResponse);
         }
 
-        var options = new JsonSerializerOptions
-        {
-            Converters = { new MarketMetricsArrayJsonConverter() }
-        };
+        var options = TastyJson.CreateDefault();
+        options.Converters.Add(new MarketMetricsArrayJsonConverter());
         return JsonSerializer.Deserialize<MarketMetricsInfoResponse>(response, options);
     }
 
@@ -519,10 +518,8 @@ public class TastyTradeClient
             return default(DividendInfoResponse);
         }
 
-        var options = new JsonSerializerOptions
-        {
-            Converters = { new DividendInfoArrayJsonConverter() }
-        };
+        var options = TastyJson.CreateDefault();
+        options.Converters.Add(new DividendInfoArrayJsonConverter());
         return JsonSerializer.Deserialize<DividendInfoResponse>(response, options);
     }
 
@@ -543,10 +540,8 @@ public class TastyTradeClient
             return default(EarningsInfoResponse);
         }
 
-        var options = new JsonSerializerOptions
-        {
-            Converters = { new EarningsInfoArrayJsonConverter() }
-        };
+        var options = TastyJson.CreateDefault();
+        options.Converters.Add(new EarningsInfoArrayJsonConverter());
         return JsonSerializer.Deserialize<EarningsInfoResponse>(response, options);
     }
 
@@ -560,7 +555,7 @@ public class TastyTradeClient
         {
             return default(MarginRequirementsPublicConfigurationResponse);
         }
-        return JsonSerializer.Deserialize<MarginRequirementsPublicConfigurationResponse>(response);
+        return JsonSerializer.Deserialize<MarginRequirementsPublicConfigurationResponse>(response, TastyJson.Default);
     }
 
     /// <summary>
@@ -582,7 +577,7 @@ public class TastyTradeClient
         {
             return default(MarketDataResponse);
         }
-        return JsonSerializer.Deserialize<MarketDataResponse>(response);
+        return JsonSerializer.Deserialize<MarketDataResponse>(response, TastyJson.Default);
     }
 
 
@@ -681,7 +676,7 @@ public class TastyTradeClient
         var requestBodyJson = JsonSerializer.Serialize(requestBodyObject);
         var responseJson = await Post(url, requestBodyJson, cancellationToken);
 
-        var responseType = JsonSerializer.Deserialize<ResponseType>(responseJson);
+        var responseType = JsonSerializer.Deserialize<ResponseType>(responseJson, TastyJson.Default);
 
         return responseType;
     }
@@ -740,7 +735,7 @@ public class TastyTradeClient
         var requestBodyJson = JsonSerializer.Serialize(requestBodyObject);
         var responseJson = await Put(url, requestBodyJson, cancellationToken);
 
-        var responseType = JsonSerializer.Deserialize<ResponseType>(responseJson);
+        var responseType = JsonSerializer.Deserialize<ResponseType>(responseJson, TastyJson.Default);
 
         return responseType;
     }
@@ -826,7 +821,7 @@ public class TastyTradeClient
 
         var query = string.Join("&", queryParams);
         var response = await Get($"{_baseUrl}/accounts/{accountNumber}/orders?{query}", cancellationToken);
-        return JsonSerializer.Deserialize<OrdersResponse>(response);
+        return JsonSerializer.Deserialize<OrdersResponse>(response, TastyJson.Default);
     }
 
     /// <summary>
@@ -839,7 +834,7 @@ public class TastyTradeClient
         CancellationToken cancellationToken = default)
     {
         var response = await Get($"{_baseUrl}/accounts/{accountNumber}/orders/live?page-offset={pageOffset}&per-page={perPage}", cancellationToken);
-        return JsonSerializer.Deserialize<OrdersResponse>(response);
+        return JsonSerializer.Deserialize<OrdersResponse>(response, TastyJson.Default);
     }
 
     /// <summary>
@@ -848,7 +843,7 @@ public class TastyTradeClient
     public async Task<OrderResponse> GetOrder(string accountNumber, long orderId, CancellationToken cancellationToken = default)
     {
         var response = await Get($"{_baseUrl}/accounts/{accountNumber}/orders/{orderId}", cancellationToken);
-        return JsonSerializer.Deserialize<OrderResponse>(response);
+        return JsonSerializer.Deserialize<OrderResponse>(response, TastyJson.Default);
     }
 
     /// <summary>
@@ -857,7 +852,7 @@ public class TastyTradeClient
     public async Task<OrderResponse> CancelOrder(string accountNumber, long orderId, CancellationToken cancellationToken = default)
     {
         var response = await Delete($"{_baseUrl}/accounts/{accountNumber}/orders/{orderId}", cancellationToken);
-        return JsonSerializer.Deserialize<OrderResponse>(response);
+        return JsonSerializer.Deserialize<OrderResponse>(response, TastyJson.Default);
     }
 
     /// <summary>

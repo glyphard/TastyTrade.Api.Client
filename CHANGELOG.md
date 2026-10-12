@@ -5,6 +5,19 @@ All notable changes to **TastyTrade.Api.Client** are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.10] - 2026-10-12
+
+### Fixed
+
+- **`GetOrder` / `GetLiveOrders` / `GetOrders` no longer throw on numeric order-id pointers.**
+  TastyTrade sends `replacing-order-id` / `replaces-order-id` as **bare numbers** (order ids, like
+  `id`), but `OrderItem` typed them as `string`, so deserialization threw `InvalidOperationException:
+  Cannot get the value of a token type 'Number' as a string` on `$.data.replacing-order-id` for any
+  repriced/replaced order (observed live from 2026-10-05). Both are now typed `long?`. Verified
+  against the real TastyTrade API 2026-10-12. This is the only DTO carrying those fields, so both the
+  single-order and list paths are covered. (The sibling numeric fields — `size`, leg/fill
+  `quantity`/`remaining-quantity`, `updated-at` — were already correctly numeric as of 1.0.9.)
+
 ## [1.0.9] - 2026-08-01
 
 ### Fixed

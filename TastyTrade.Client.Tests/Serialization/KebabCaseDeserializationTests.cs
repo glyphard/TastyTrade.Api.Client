@@ -105,6 +105,38 @@ namespace TastyTrade.Client.Tests.Serialization
             });
         }
 
+        // Regression (1.0.10): the order-id POINTERS replaces-order-id / replacing-order-id arrive as
+        // BARE NUMBERS (order ids, like `id`). They were typed string, so GetOrder/GetOrders threw
+        // "Cannot get the value of a token type 'Number' as a string" on $.data.replacing-order-id for
+        // every repriced/replaced order (live from 2026-10-05). Now long?. Verified against the real
+        // TastyTrade API 2026-10-12.
+        private const string OrderWithNumericReplaceIds = """
+        {"data":{
+          "id":67890,"account-number":"5WT00001","underlying-symbol":"SPY","status":"Live",
+          "order-type":"Limit","time-in-force":"Day","price":"1.20","price-effect":"Debit","size":1,
+          "replaces-order-id":67889,"replacing-order-id":67891,"updated-at":1791819204864,
+          "legs":[{"instrument-type":"Equity Option","symbol":"SPY   261014C00778000","action":"Buy to Open",
+                   "quantity":1,"remaining-quantity":1}]
+        },"context":"/accounts/5WT00001/orders/67890"}
+        """;
+
+        [Test]
+        public void OrderItem_NumericReplaceOrderIds_DeserializeAsLong()
+        {
+            OrderResponse response = null;
+            Assert.DoesNotThrow(() =>
+                response = JsonSerializer.Deserialize<OrderResponse>(OrderWithNumericReplaceIds, TastyJson.Default));
+
+            Assert.That(response?.Data, Is.Not.Null);
+            Assert.Multiple(() =>
+            {
+                Assert.That(response.Data.ReplacesOrderId, Is.EqualTo(67889L), "replaces-order-id (bare number -> long)");
+                Assert.That(response.Data.ReplacingOrderId, Is.EqualTo(67891L), "replacing-order-id (bare number -> long)");
+                Assert.That(response.Data.UpdatedAt, Is.EqualTo(1791819204864L), "updated-at (epoch ms -> long)");
+                Assert.That(response.Data.Id, Is.EqualTo(67890L), "id still parses");
+            });
+        }
+
         // Transactions ledger: the wire can send "lots" as an array; typing it as a single object threw
         // a JsonException that aborted the whole pull.
         private const string TransactionsWithArrayLots = """

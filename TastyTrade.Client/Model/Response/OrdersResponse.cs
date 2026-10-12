@@ -184,16 +184,20 @@ namespace TastyTrade.Client.Model.Response
         public string RejectReason { get; set; }
 
         /// <summary>
-        /// Gets or sets the replaces order id.
+        /// Gets or sets the id of the order this one replaces. The wire sends a bare number (an order
+        /// id, like <see cref="Id"/>); null unless this order is a replacement. Verified live
+        /// 2026-10-12 against the real TastyTrade API.
         /// </summary>
         [JsonPropertyName("replaces-order-id")]
-        public string ReplacesOrderId { get; set; }
+        public long? ReplacesOrderId { get; set; }
 
         /// <summary>
-        /// Gets or sets the replacing order id.
+        /// Gets or sets the id of the order that replaces this one. The wire sends a bare number (an
+        /// order id, like <see cref="Id"/>); null unless this order was replaced. Verified live
+        /// 2026-10-12 against the real TastyTrade API.
         /// </summary>
         [JsonPropertyName("replacing-order-id")]
-        public string ReplacingOrderId { get; set; }
+        public long? ReplacingOrderId { get; set; }
 
         /// <summary>
         /// Gets or sets the size. The wire sends this as a bare number; read as decimal to tolerate

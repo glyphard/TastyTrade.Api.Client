@@ -4,14 +4,14 @@
     <TargetFramework>net8.0</TargetFramework>
     <!-- Version drives AssemblyVersion/FileVersion/InformationalVersion so runtime reflection
          reports the real package version (1.0.8 shipped with assembly version 1.0.0.0). -->
-    <Version>1.0.10</Version>
-    <FileVersion>1.0.10.0</FileVersion>
-    <InformationalVersion>1.0.10</InformationalVersion>
+    <Version>1.0.11</Version>
+    <FileVersion>1.0.11.0</FileVersion>
+    <InformationalVersion>1.0.11</InformationalVersion>
   </PropertyGroup>
 
   <PropertyGroup>
     <PackageId>TastyTrade.Api.Client</PackageId>
-    <PackageVersion>1.0.10</PackageVersion>
+    <PackageVersion>1.0.11</PackageVersion>
     <Authors>glyphard</Authors>
     <Description>A C# client library for the TastyTrade API, supporting authentication, account management, order placement, streaming, and more.</Description>
     <PackageTags>tastytrade;trading;api;client;options;stocks</PackageTags>

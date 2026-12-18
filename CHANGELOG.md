@@ -5,6 +5,18 @@ All notable changes to **TastyTrade.Api.Client** are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.11] - 2026-12-17
+
+### Added
+
+- **`GetNestedOptionChains(symbol)`** -- `GET /option-chains/{symbol}/nested` with a new
+  `NestedOptionChainResponse` DTO: one item per option root (`root-symbol`, `option-chain-type`,
+  `shares-per-contract`, `tick-sizes`, `expirations[].strikes[]`) and, new to this client, each root's
+  `deliverables[]` (`OptionChainDeliverable`: `deliverable-type`, `amount`, `symbol`, `percent`,
+  `instrument-type`, `description`). The flat chain has no deliverables, and an adjusted root's premium
+  multiplier (`shares-per-contract`) is not what it delivers: e.g. MSTY1 is 100 shares-per-contract but
+  delivers 20 MSTY shares; SPX/SPXW/SPXO deliver cash. Verified against a live read-only pull 2026-12-17.
+
 ## [1.0.10] - 2026-10-12
 
 ### Fixed

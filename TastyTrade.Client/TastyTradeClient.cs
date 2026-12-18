@@ -285,6 +285,16 @@ public class TastyTradeClient
         return chain;
     }
     /// <summary>
+    /// Gets the NESTED option chain: one item per option root with its terms and <c>deliverables</c> (what one contract
+    /// delivers, e.g. 20 shares of MSTY for the adjusted MSTY1 root). The flat <see cref="GetOptionChains"/> has no
+    /// deliverables. Items are returned as the broker sends them (no filtering).
+    /// </summary>
+    public async Task<NestedOptionChainResponse> GetNestedOptionChains(string symbol, CancellationToken cancellationToken = default)
+    {
+        var response = await Get($"{_baseUrl}/option-chains/{symbol}/nested", cancellationToken);
+        return JsonSerializer.Deserialize<NestedOptionChainResponse>(response, TastyJson.Default);
+    }
+    /// <summary>
     /// Gets future option chains.
     /// </summary>
     public async Task<OptionChainResponse> GetFutureOptionChains(string symbol, CancellationToken cancellationToken = default)
